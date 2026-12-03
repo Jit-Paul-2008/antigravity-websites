@@ -1,0 +1,10 @@
+# Large local binary & OS files
+Antigravity-x64/
+.DS_Store
+
+# Node & Next.js build outputs
+**/node_modules/
+**/.next/
+**/out/
+.env*
+npm-debug.log*

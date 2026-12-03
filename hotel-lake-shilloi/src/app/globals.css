@@ -1,0 +1,276 @@
+:root {
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Palette — Warm Editorial Hospitality */
+  --ground: #f7f4ee;
+  --surface: #efeae0;
+  --surface-elevated: #fbf9f5;
+  --ink: #181613;
+  --muted: #635c52;
+  --line: rgba(24, 22, 19, 0.12);
+  --line-strong: rgba(24, 22, 19, 0.24);
+  --accent: #8c4a2f;
+  --accent-hover: #733b24;
+  --accent-ink: #fdfbf7;
+  --dark-ground: #171916;
+  --dark-surface: #21241f;
+  --dark-ink: #f4efe6;
+  --dark-muted: rgba(244, 239, 230, 0.68);
+  --dark-line: rgba(244, 239, 230, 0.14);
+
+  /* Motion Tokens (Emil Kowalski / Animate skill) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 180ms;
+  --dur-base: 380ms;
+  --dur-slow: 680ms;
+
+  /* Layout Tokens (Equal left/right edges) */
+  --edge: clamp(20px, 4.2vw, 56px);
+  --max-w: 1320px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--ground);
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--max-w) + var(--edge) * 2);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+/* Editorial Typography */
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dark-section .kicker {
+  color: var(--dark-muted);
+}
+
+.h1-hero {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.85rem, 6.4vw, 5.75rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+.h2-editorial {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.h3-editorial {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* Buttons — Step on hover, press on click (taste-skill + animate) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.65rem;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-sm);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) ease;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.65rem;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-sm);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+
+.dark-section .btn-secondary {
+  border-color: var(--dark-line);
+  color: var(--dark-ink);
+}
+
+/* Underlined links that draw smoothly */
+.link-draw {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 2px;
+}
+
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* Photo frame — square/architectural, zoom 1.025 inside frame on hover */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* Card lift */
+.card-lift {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) ease;
+}
+
+/* Hover-only gating per Emil Kowalski / animate skill */
+@media (hover: hover) {
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+  .btn-secondary:hover {
+    background-color: rgba(24, 22, 19, 0.04);
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+  .dark-section .btn-secondary:hover {
+    background-color: rgba(244, 239, 230, 0.07);
+    border-color: var(--dark-ink);
+  }
+  .link-draw:hover::after,
+  .link-draw:focus-visible::after {
+    transform: scaleX(1);
+  }
+  .photo-frame:hover img {
+    transform: scale(1.025);
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Hero entrance & scroll reveal base states */
+[data-enter] {
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Reduced motion: immediate, accessible state */
+@media (prefers-reduced-motion: reduce) {
+  [data-enter],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .link-draw::after,
+  .photo-frame img,
+  .card-lift {
+    transition: none !important;
+  }
+}
