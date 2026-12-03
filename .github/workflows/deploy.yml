@@ -1,4 +1,4 @@
-name: Deploy Hotel Lake Shilloi to GitHub Pages
+name: Deploy Sites to GitHub Pages
 
 on:
   push:
@@ -38,10 +38,16 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: "/${{ github.event.repository.name }}"
         run: npm run build
 
+      - name: Assemble GitHub Pages site
+        run: |
+          mkdir -p _site
+          cp -r hotel-lake-shilloi/out/. _site/
+          cp -r gym _site/gym
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: hotel-lake-shilloi/out
+          path: _site
 
   deploy:
     environment:
