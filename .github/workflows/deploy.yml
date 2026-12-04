@@ -26,16 +26,28 @@ jobs:
         with:
           node-version: "20"
           cache: "npm"
-          cache-dependency-path: "hotel-lake-shilloi/package-lock.json"
+          cache-dependency-path: |
+            hotel-lake-shilloi/package-lock.json
+            mc-photography/package-lock.json
 
-      - name: Install dependencies
+      - name: Install dependencies (hotel-lake-shilloi)
         working-directory: hotel-lake-shilloi
         run: npm ci
 
-      - name: Build static site
+      - name: Build static site (hotel-lake-shilloi)
         working-directory: hotel-lake-shilloi
         env:
           NEXT_PUBLIC_BASE_PATH: "/${{ github.event.repository.name }}"
+        run: npm run build
+
+      - name: Install dependencies (mc-photography)
+        working-directory: mc-photography
+        run: npm ci
+
+      - name: Build static site (mc-photography)
+        working-directory: mc-photography
+        env:
+          NEXT_PUBLIC_BASE_PATH: "/${{ github.event.repository.name }}/mc-photography"
         run: npm run build
 
       - name: Assemble GitHub Pages site
@@ -43,6 +55,8 @@ jobs:
           mkdir -p _site
           cp -r hotel-lake-shilloi/out/. _site/
           cp -r gym _site/gym
+          mkdir -p _site/mc-photography
+          cp -r mc-photography/out/. _site/mc-photography/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
