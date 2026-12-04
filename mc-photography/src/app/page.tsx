@@ -351,9 +351,14 @@ export default function HomePage() {
         <div className="container">
           <div className="footer-grid">
             <div className="footer-brand">
-              <span className="brand-mark" style={{ borderColor: 'var(--accent-primary)' }}>
-                {site.monogram}
-              </span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px' }}>
+                <span className="brand-mark" style={{ borderColor: 'var(--accent-primary)' }} aria-hidden="true">
+                  {site.monogram}
+                </span>
+                <span className="brand-name" style={{ color: 'var(--ink-on-dark)' }}>
+                  {site.brandFull}
+                </span>
+              </div>
               <p className="footer-brand__desc">
                 Weddings, quinceañeras, 4K cinema, bilingual DJs, cold sparklers, 360 booths, and
                 stretch limousines out of Queens since {site.foundedYear}.

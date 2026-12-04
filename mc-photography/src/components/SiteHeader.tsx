@@ -58,7 +58,7 @@ export function SiteHeader() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
             <a className="header-brand" href="#top">
               <span className="brand-mark" aria-hidden="true">{site.monogram}</span>
-              <span className="sr-only">{site.brandFull}</span>
+              <span className="brand-name">{site.brandFull}</span>
             </a>
             <a
               className="header-location"

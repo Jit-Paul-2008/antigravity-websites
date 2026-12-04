@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Page Not Found | M.C. Photography & Video',
-  description: 'Return to the M.C. Photography & Video studio page.',
+  title: 'Page Not Found | M.C Photography & Video',
+  description: 'Return to the M.C Photography & Video studio page.',
 };
 
 export default function NotFound() {
@@ -13,7 +13,7 @@ export default function NotFound() {
           <span className="eyebrow">404 · ARCHIVE ENTRY NOT FOUND</span>
           <h1 className="heading-h1">THAT PAGE IS NOT IN THIS ARCHIVE.</h1>
           <p className="hero-lead">
-            Return to the M.C. Photography &amp; Video Queens studio page to inspect wedding and
+            Return to the M.C Photography &amp; Video Queens studio page to inspect wedding and
             quinceañera coverage, reception production, and New York venue work.
           </p>
           <div className="hero-cta-row">

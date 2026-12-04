@@ -4,11 +4,11 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: 'M.C. Photography & Video | NYC Weddings & Quinceañeras',
+  title: 'M.C Photography & Video | NYC Weddings & Quinceañeras',
   description:
     'Queens wedding and quinceañera photography, 4K videography, bilingual DJs, cold sparklers, 360 booths, and stretch limousines across New York City and Long Island.',
   openGraph: {
-    title: 'M.C. Photography & Video | NYC Weddings & Quinceañeras',
+    title: 'M.C Photography & Video | NYC Weddings & Quinceañeras',
     description:
       'One Queens production team for photography, 4K cinema, bilingual entertainment, reception SFX, and limousines since 2016.',
     url: site.url,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'M.C. Photography & Video | NYC Weddings & Quinceañeras',
+    title: 'M.C Photography & Video | NYC Weddings & Quinceañeras',
     description:
       'One Queens production team for photography, 4K cinema, bilingual entertainment, reception SFX, and limousines since 2016.',
     images: ['og.png'],

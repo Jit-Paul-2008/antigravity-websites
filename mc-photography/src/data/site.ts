@@ -61,10 +61,10 @@ export const assetUrl = (path: string) => {
 };
 
 export const site = {
-  brandFull: 'M.C. Photography & Video',
-  brandShort: 'M.C. Photography',
+  brandFull: 'M.C Photography & Video',
+  brandShort: 'M.C Photography & Video',
   monogram: 'MC',
-  legalName: 'Mario Castro Photography & Video LLC',
+  legalName: 'M.C Photography & Video',
   founder: 'Mario Castro',
   foundedYear: '2016',
   url: 'https://mcphotographyny.com',
@@ -131,7 +131,7 @@ export const heroData = {
   secondaryCta: 'See services',
   imageDesktop: 'images/client/hero-wedding.webp',
   imagePhone: 'images/client/hero-wedding-sm.webp',
-  alt: 'Bride and groom photographed together outdoors in New York for M.C. Photography & Video',
+  alt: 'Bride and groom photographed together outdoors in New York for M.C Photography & Video',
   width: 1500,
   height: 1071,
 } as const;
@@ -257,7 +257,7 @@ export const showcaseGallery: ShowcaseTile[] = [
   },
   {
     src: 'images/client/wedding-02.webp',
-    alt: 'Wedding ceremony and portrait detail photographed by M.C. Photography & Video',
+    alt: 'Wedding ceremony and portrait detail photographed by M.C Photography & Video',
     caption: 'Estate Grounds & Bridal Composition',
     category: 'Wedding Day',
     width: 1024,
@@ -265,7 +265,7 @@ export const showcaseGallery: ShowcaseTile[] = [
   },
   {
     src: 'images/client/quince-02.webp',
-    alt: 'Crimson and gold lace quinceañera crown portrait photographed by M.C. Photography & Video',
+    alt: 'Crimson and gold lace quinceañera crown portrait photographed by M.C Photography & Video',
     caption: 'Crimson & Gold Lace Crown Study',
     category: 'Quinceañera',
     width: 1024,
@@ -308,7 +308,7 @@ export const showcaseGallery: ShowcaseTile[] = [
 export const studioData = {
   eyebrow: 'Queens studio · Since 2016',
   title: 'Queens photography, video, DJ, and limousine production',
-  body: 'Mario Castro Photography & Video LLC runs in-house photography, 4K cinema, bilingual EN/ES emcees, original audio from M.C. Music Records, indoor SFX, and chauffeured vehicles.',
+  body: 'M.C Photography & Video runs in-house photography, 4K cinema, bilingual EN/ES emcees, original audio from M.C. Music Records, indoor SFX, and chauffeured vehicles.',
   image: 'images/client/wedding-03.webp',
   alt: 'Couple photographed beneath a waterfront gazebo at twilight over Long Island Sound',
   width: 1024,
